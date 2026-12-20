@@ -19,6 +19,14 @@ const features = [
   { icon: CheckCircle2, title: 'One verified student profile', text: 'Academic records, skills and resume stay in a single profile that every drive uses.' },
 ]
 
+export const landingStats = [
+  { value: '94%', label: 'Placement rate' },
+  { value: '612', label: 'Offers rolled out' },
+  { value: '₹32 LPA', label: 'Highest package' },
+  { value: '148', label: 'Recruiting companies' },
+]
+
+
 export default function Landing(){
     const [menuOpen,setMenuOpen] = useState(false)
     const links = [['Platform', '#platform'], ['Features', '#features'], ['Results', '#results'], ['How it works', '#how']]
@@ -108,6 +116,20 @@ export default function Landing(){
                 </div>
                 </div>
             </section>
+        {/* results section */}
+            <section id="results" className="scroll-mt-16 bg-ink text-white">
+                <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+                <p className="text-sm text-slate-400">Placement season 2025–26 · sample data</p>
+                <dl className="mt-6 grid grid-cols-2 gap-8 lg:grid-cols-4">
+                    {landingStats.map((stat) => (
+                    <div key={stat.label}>
+                        <dd className="text-3xl font-semibold tracking-tight sm:text-4xl">{stat.value}</dd>
+                        <dt className="mt-1 text-sm text-slate-400">{stat.label}</dt>
+                    </div>
+                    ))}
+                </dl>
+                </div>
+      </section>
 
         </div>
     )
