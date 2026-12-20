@@ -10,6 +10,7 @@ const modules = [
   { icon: Mic, name: 'InterviewX', tag: 'Beta', text: 'Practise technical and HR rounds with AI mock interviews and structured feedback.' },
   { icon: FileUser, name: 'ResumeX', tag: 'Beta', text: 'Build recruiter-ready resumes with templates and improvement suggestions.' },
 ]
+
 const features = [
   { icon: ShieldCheck, title: 'Automatic eligibility checks', text: 'Branch and CGPA criteria are evaluated for every student, so no one applies to a drive they cannot attend.' },
   { icon: Workflow, title: 'Transparent application tracking', text: 'Students see exactly where they stand, from applied through assessment, interview and offer.' },
@@ -19,6 +20,13 @@ const features = [
   { icon: CheckCircle2, title: 'One verified student profile', text: 'Academic records, skills and resume stay in a single profile that every drive uses.' },
 ]
 
+const steps = [
+  { title: 'Placement cell sets up drives', text: 'Companies are onboarded and drives are created with eligibility, package and deadline.' },
+  { title: 'Students discover and apply', text: 'Students browse drives they are eligible for and apply in a click from a complete profile.' },
+  { title: 'Recruiters review and shortlist', text: 'Recruiters screen applicants, shortlist candidates and move them through rounds.' },
+  { title: 'Offers and outcomes recorded', text: 'Results flow back to the dashboard so placement stats are always current.' },
+]
+
 export const landingStats = [
   { value: '94%', label: 'Placement rate' },
   { value: '612', label: 'Offers rolled out' },
@@ -26,13 +34,14 @@ export const landingStats = [
   { value: '148', label: 'Recruiting companies' },
 ]
 
-
 export default function Landing(){
     const [menuOpen,setMenuOpen] = useState(false)
     const links = [['Platform', '#platform'], ['Features', '#features'], ['Results', '#results'], ['How it works', '#how']]
 
     return(
         <div className="min-h-screen bg-white">
+
+        {/*Header or navbar section */}
             <header className ="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
                 <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
                     <Logo />
@@ -62,7 +71,7 @@ export default function Landing(){
                 </div>
                 )}
             </header>
-
+        {/* Main section */}
             <section className="border-b border-line bg-gradient-to-b from-brand-soft/60 to-white">
                 <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
                     <div>
@@ -77,7 +86,7 @@ export default function Landing(){
                             <Button as={Link} to="/" size="lg">Get started <ArrowRight className="size-4" /></Button>
                             <Button as="a" href="#platform" size="lg" variant="secondary">Explore the platform</Button>
                         </div>
-                        <p className="mt-5 text-sm text-slate-500">Demo prototype · sign in as a student, placement in-charge or recruiter.</p>
+                        <p className="mt-5 text-sm text-slate-500">Sign in as a student, placement in-charge or recruiter.</p>
                     </div>
                 </div>
             </section>
@@ -129,8 +138,36 @@ export default function Landing(){
                     ))}
                 </dl>
                 </div>
-      </section>
+            </section>
+        {/*how section*/}
+            <section id="how" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6">
+                <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-tight">How PlaceX works</h2>
+                <ol className="mt-10 grid gap-6 md:grid-cols-4">
+                {steps.map((step, index) => (
+                    <li key={step.title} className="border-t-2 border-brand pt-4">
+                    <p className="text-xs font-medium text-brand">Step {index + 1}</p>
+                    <h3 className="mt-1 font-semibold">{step.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{step.text}</p>
+                    </li>
+                ))}
+                </ol>
+                <div className="mt-14 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-brand-soft/50 p-8 sm:flex-row sm:items-center">
+                <div>
+                    <h3 className="text-xl font-semibold">See PlaceX in action</h3>
+                    <p className="mt-1 text-sm text-slate-600">Log in with any email and password and pick a role to explore the prototype.</p>
+                </div>
+                <Button as={Link} to="/" size="lg">Open the demo <ArrowRight className="size-4" /></Button>
+                </div>
+            </section>
 
+        {/*Footer section */}
+
+            <footer className="border-t border-line">
+                <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
+                <Logo />
+                <p className="text-sm text-slate-500">2026 PlaceX a campus career platform powered by AI.</p>
+                </div>
+            </footer>
         </div>
     )
 }
