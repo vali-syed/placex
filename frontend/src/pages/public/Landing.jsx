@@ -88,6 +88,9 @@ export default function Landing(){
                         </div>
                         <p className="mt-5 text-sm text-slate-500">Sign in as a student, placement in-charge or recruiter.</p>
                     </div>
+                    <div >
+                        <img className="rounded-2xl border border-line bg-white p-4 shadow-pop" src="https://res.cloudinary.com/koodkafk/image/upload/f_auto,q_auto/placements_image" />
+                    </div>
                 </div>
             </section>
         {/* four modules modules section */}
