@@ -1,8 +1,23 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import {X,Menu} from 'lucide-react'
+import {X,Menu,ArrowRight,Briefcase,Compass,Mic,FileUser,ShieldCheck,Workflow,Users,LineChart,Bell,CheckCircle2} from 'lucide-react'
 
-import {Logo,Button} from '../../components/common/ui'
+import {Logo,Button,Badge,BetaBadge} from '../../components/common/ui'
+
+const modules = [
+  { icon: Briefcase, name: 'PlaceX', tag: 'Core', text: 'Run campus drives end to end: eligibility, applications, shortlists and offers in one workspace.' },
+  { icon: Compass, name: 'JobX', tag: 'Beta', text: 'Discover openings beyond campus and get recommendations matched to your profile.' },
+  { icon: Mic, name: 'InterviewX', tag: 'Beta', text: 'Practise technical and HR rounds with AI mock interviews and structured feedback.' },
+  { icon: FileUser, name: 'ResumeX', tag: 'Beta', text: 'Build recruiter-ready resumes with templates and improvement suggestions.' },
+]
+const features = [
+  { icon: ShieldCheck, title: 'Automatic eligibility checks', text: 'Branch and CGPA criteria are evaluated for every student, so no one applies to a drive they cannot attend.' },
+  { icon: Workflow, title: 'Transparent application tracking', text: 'Students see exactly where they stand, from applied through assessment, interview and offer.' },
+  { icon: Users, title: 'Recruiter workspace', text: 'Companies post roles, review verified profiles and shortlist candidates without email chains.' },
+  { icon: LineChart, title: 'Live placement analytics', text: 'Branch-wise outcomes, offer trends and drive status give the placement cell a clear picture.' },
+  { icon: Bell, title: 'Announcements that reach everyone', text: 'Schedules, deadlines and policy updates are published once and visible to every student.' },
+  { icon: CheckCircle2, title: 'One verified student profile', text: 'Academic records, skills and resume stay in a single profile that every drive uses.' },
+]
 
 export default function Landing(){
     const [menuOpen,setMenuOpen] = useState(false)
@@ -39,6 +54,61 @@ export default function Landing(){
                 </div>
                 )}
             </header>
+
+            <section className="border-b border-line bg-gradient-to-b from-brand-soft/60 to-white">
+                <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+                    <div>
+                            <Badge tone="indigo" className="mb-5">Unified campus career platform</Badge>
+                            <h1 className="text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
+                                From first application to final offer, in one place.
+                            </h1>
+                            <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-slate-600">
+                                PlaceX connects students, placement cells and recruiters on a single platform, with tools for job discovery, interview practice and resume building built right in.
+                            </p>
+                        <div className="mt-8 flex flex-wrap gap-3">
+                            <Button as={Link} to="/" size="lg">Get started <ArrowRight className="size-4" /></Button>
+                            <Button as="a" href="#platform" size="lg" variant="secondary">Explore the platform</Button>
+                        </div>
+                        <p className="mt-5 text-sm text-slate-500">Demo prototype · sign in as a student, placement in-charge or recruiter.</p>
+                    </div>
+                </div>
+            </section>
+        {/* four modules modules section */}
+            <section id="platform" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6">
+                <div className="max-w-2xl">
+                <h2 className="text-balance text-3xl font-semibold tracking-tight">Four modules, one career journey</h2>
+                <p className="mt-3 text-slate-600">PlaceX manages campus placements today, and grows with each student into the wider job market.</p>
+                </div>
+                <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {modules.map((module) => (
+                    <div key={module.name} className="rounded-xl border border-line bg-white p-5 shadow-card">
+                    <div className="flex items-center justify-between">
+                        <div className="flex size-10 items-center justify-center rounded-lg bg-brand-soft text-brand"><module.icon className="size-5" /></div>
+                        {module.tag === 'Beta' ? <BetaBadge /> : <Badge tone="green">Live</Badge>}
+                    </div>
+                    <h3 className="mt-4 font-semibold">{module.name}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{module.text}</p>
+                    </div>
+                ))}
+                </div>
+            </section>
+
+        {/*features section*/}
+            <section id="features" className="scroll-mt-16 border-y border-line bg-surface">
+                <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+                <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-tight">Built for how placement offices actually work</h2>
+                <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                    {features.map((feature) => (
+                    <div key={feature.title}>
+                        <feature.icon className="size-5 text-brand" />
+                        <h3 className="mt-3 font-semibold">{feature.title}</h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{feature.text}</p>
+                    </div>
+                    ))}
+                </div>
+                </div>
+            </section>
+
         </div>
     )
 }
