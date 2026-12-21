@@ -52,7 +52,7 @@ export default function Landing(){
                         <Button as={Link} to='/Login' variant="ghost">
                             Log in 
                         </Button>
-                        <Button as={Link} to='/Login'>
+                        <Button as={Link} to='/Signup'>
                             Get Started
                         </Button>
                     </div>
@@ -66,7 +66,7 @@ export default function Landing(){
                     {links.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="block py-2 text-sm text-slate-700">{label}</a>)}
                     <div className="mt-2 flex gap-2">
                         <Button  as={Link} to='/Login'  variant="secondary" className="flex-1">Log in</Button>
-                        <Button  as={Link} to='/Login' className="flex-1">Get started</Button>
+                        <Button  as={Link} to='/Signup' className="flex-1">Get started</Button>
                     </div>
                 </div>
                 )}
@@ -83,7 +83,7 @@ export default function Landing(){
                                 PlaceX connects students, placement cells and recruiters on a single platform, with tools for job discovery, interview practice and resume building built right in.
                             </p>
                         <div className="mt-8 flex flex-wrap gap-3">
-                            <Button as={Link} to="/Login" size="lg">Get started <ArrowRight className="size-4" /></Button>
+                            <Button as={Link} to="/Signup" size="lg">Get started <ArrowRight className="size-4" /></Button>
                             <Button as="a" href="#platform" size="lg" variant="secondary">Explore the platform</Button>
                         </div>
                         <p className="mt-5 text-sm text-slate-500">Sign in as a student, placement in-charge or recruiter.</p>
@@ -173,4 +173,5 @@ export default function Landing(){
             </footer>
         </div>
     )
+    
 }

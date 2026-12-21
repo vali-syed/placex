@@ -61,6 +61,7 @@ export default function Login (){
 
                 <Button type="submit" size="lg" className="w-full">Log in</Button>
             </form>
+            <p className='mt-6 text-center text-s text-slate-500'>Don't have an account please <Link to='/signup'><span className='text-s font-medium text-brand hover:underline'> Sign Up </span> </Link> </p>
             <p className="mt-6 text-center text-xs text-slate-500">Demo only. No real authentication. Use any password of 4+ characters.</p>
             </div>
         </div>
