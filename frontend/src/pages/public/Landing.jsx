@@ -46,7 +46,7 @@ export default function Landing(){
                 <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
                     <Logo />
                     <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
-                        {links.map(([getByLabelText,href])=><a key={href} href={href} className="text-sm text-slate-600 hover:text-ink">{getByLabelText}</a>)}
+                        {links.map(([getByLabelText,href])=><a key={href} href={href} className="text-m text-slate-600 hover:text-ink">{getByLabelText}</a>)}
                     </nav>
                     <div className = "hidden items-center gap-2 md:flex">
                         <Button as={Link} to='/' variant="ghost">
